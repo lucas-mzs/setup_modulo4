@@ -23,10 +23,23 @@
             padding: 15px;
             border-left: 4px solid #007bff;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+        li:hover {
+            transform: translateX(5px);
         }
         .titulo {
             font-weight: bold;
             color: #007bff;
+            font-size: 18px;
+        }
+        .titulo a {
+            color: #007bff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .titulo a:hover {
+            text-decoration: underline;
         }
         .autor {
             color: #666;
@@ -41,7 +54,9 @@
         <ul>
             {% for livro in livros %}
                 <li>
-                    <span class="titulo">{{ livro.titulo }}</span>
+                    <div class="titulo">
+                        <a href="{% url 'detalhes' livro.id %}">{{ livro.titulo }}</a>
+                    </div>
                     <br>
                     <span class="autor">Autor: {{ livro.autor }}</span>
                     <br>
