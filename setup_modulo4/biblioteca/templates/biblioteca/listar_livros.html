@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Livros</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background-color: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-left: 4px solid #007bff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .titulo {
+            font-weight: bold;
+            color: #007bff;
+        }
+        .autor {
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lista de Livros da Biblioteca</h1>
+    
+    {% if livros %}
+        <ul>
+            {% for livro in livros %}
+                <li>
+                    <span class="titulo">{{ livro.titulo }}</span>
+                    <br>
+                    <span class="autor">Autor: {{ livro.autor }}</span>
+                    <br>
+                    <span class="autor">Ano: {{ livro.ano_publicacao }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Nenhum livro cadastrado na biblioteca.</p>
+    {% endif %}
+</body>
+</html>
